@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعارف</title>
+    <!-- Шрифт Cairo для идеального арабского -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+        }
+        h1 { font-size: 22px; margin-bottom: 10px; color: #2c3e50; }
+        p { font-size: 16px; color: #666; margin-bottom: 20px; line-height: 1.5; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: #e74c3c; color: white; } /* Красный для акцента */
+        .btn-secondary { background: #3498db; color: white; } /* Синий для выбора */
+        .hidden { display: none; }
+        
+        /* Анимация загрузки */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #e74c3c;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- ШАГ 1: Эйдж-гейт -->
+    <div id="step1" class="card">
+        <h1> دخول خاص للأعضاء</h1>
+        <p>هل أنت أكبر من 18 سنة؟<br>يجب تأكيد العمر للمتابعة.</p>
+        <button class="btn btn-primary" onclick="goStep(2)">نعم، أنا أكبر من 18 سنة</button>
+        <p style="font-size: 12px; margin-top: 15px; color: #999;">باستخدام الموقع أنت توافق على الشروط</p>
+    </div>
+
+    <!-- ШАГ 2: Квиз Пол -->
+    <div id="step2" class="card hidden">
+        <h1>أنت؟</h1>
+        <button class="btn btn-secondary" onclick="selectGender('m')">رجل (ذكر)</button>
+        <button class="btn btn-secondary" onclick="selectGender('f')">امرأة (أنثى)</button>
+    </div>
+
+    <!-- ШАГ 3: Квиз Цель -->
+    <div id="step3" class="card hidden">
+        <h1>تبحث عن؟</h1>
+        <button class="btn btn-secondary" onclick="goFinal()">امرأة</button>
+        <button class="btn btn-secondary" onclick="goFinal()">رجل</button>
+    </div>
+
+    <!-- ШАГ 4: Загрузка и Редирект -->
+    <div id="step4" class="card hidden">
+        <div class="loader"></div>
+        <p>جاري البحث عن شريك متوافق في منطقتك...</p>
+        <p id="counter" style="color: #27ae60; font-weight: bold;">تم العثور على 3 أشخاص</p>
+    </div>
+
+    <script>
+        function goStep(n) {
+            document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+            document.getElementById('step' + n).classList.remove('hidden');
+        }
+
+        function selectGender(g) {
+            localStorage.setItem('gender', g);
+            goStep(3);
+        }
+
+        function goFinal() {
+            goStep(4);
+            // Имитация поиска перед переходом
+            setTimeout(function() {
+                // === ВСТАВЬ СВОЮ ПАРТНЕРСКУЮ ССЫЛКУ НИЖЕ ===
+                window.location.href = "https://tone.affomelody.com/click?pid=32162&offer_id=25&sub1=adprofex&sub2=egypt_pop&sub3=git_pop"; 
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
